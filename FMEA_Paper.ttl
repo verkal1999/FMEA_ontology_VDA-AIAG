@@ -1,0 +1,810 @@
+@prefix : <http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#> .
+
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_createsRisk
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_createsRisk> rdf:type owl:ObjectProperty ;
+                                                               rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesDetection
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesDetection> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DetectionAction> ;
+                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Detection> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesFrequency
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesFrequency> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RationaleForFrequency> ;
+                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Frequency> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesMonitoring
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesMonitoring> rdf:type owl:ObjectProperty ;
+                                                                     rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                                     rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MonitoringAction> ;
+                                                                     rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Monitoring> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesOccurence
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesOccurence> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PreventiveAction> ;
+                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Occurence> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRisk
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRisk> rdf:type owl:ObjectProperty ;
+                                                               rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> ;
+                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> rdf:type owl:ObjectProperty .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesSeverity
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesSeverity> rdf:type owl:ObjectProperty ;
+                                                                   rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                                   rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_SystemReaction> ;
+                                                                   rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesDesignFunctionForFinalUser
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesDesignFunctionForFinalUser> rdf:type owl:ObjectProperty ;
+                                                                                     rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesFunction> ;
+                                                                                     rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> ;
+                                                                                     rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DesignFunction> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesDesignFunctionForNextLevel
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesDesignFunctionForNextLevel> rdf:type owl:ObjectProperty ;
+                                                                                     rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesFunction> ;
+                                                                                     rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> ;
+                                                                                     rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DesignFunction> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesFunction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesFunction> rdf:type owl:ObjectProperty ;
+                                                                   rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> ;
+                                                                   rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesProcessFunctionForCustomerFactory
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesProcessFunctionForCustomerFactory> rdf:type owl:ObjectProperty ;
+                                                                                            rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesFunction> ;
+                                                                                            rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> ;
+                                                                                            rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessFunction> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesProcessFunctionForOwnFactory
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesProcessFunctionForOwnFactory> rdf:type owl:ObjectProperty ;
+                                                                                       rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_enablesFunction> ;
+                                                                                       rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> ;
+                                                                                       rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessFunction> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_examinesElement
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_examinesElement> rdf:type owl:ObjectProperty ;
+                                                                   rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FMEA> ;
+                                                                   rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffect
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffect> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffectForCustomerPlant
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffectForCustomerPlant> rdf:type owl:ObjectProperty ;
+                                                                                    rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffect> ;
+                                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffectForFinalUser
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffectForFinalUser> rdf:type owl:ObjectProperty ;
+                                                                                rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffect> ;
+                                                                                rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                                                rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffectForOwnPlant
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffectForOwnPlant> rdf:type owl:ObjectProperty ;
+                                                                               rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFailureEffect> ;
+                                                                               rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFunction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasFunction> rdf:type owl:ObjectProperty ;
+                                                               rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> ;
+                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasNextProcessStep
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasNextProcessStep> rdf:type owl:ObjectProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessElement> ;
+                                                                      rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessElement> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasRiskAssessment
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_hasRiskAssessment> rdf:type owl:ObjectProperty ;
+                                                                     rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> ;
+                                                                     rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isDForAP
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isDForAP> rdf:type owl:ObjectProperty ;
+                                                            rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                            rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isFForMSRAP
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isFForMSRAP> rdf:type owl:ObjectProperty ;
+                                                               rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isMForMSRAP
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isMForMSRAP> rdf:type owl:ObjectProperty ;
+                                                               rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isMitigatedRiskOf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isMitigatedRiskOf> rdf:type owl:ObjectProperty ;
+                                                                     rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> ;
+                                                                     rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isOForAP
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isOForAP> rdf:type owl:ObjectProperty ;
+                                                            rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                            rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isSForAP
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isSForAP> rdf:type owl:ObjectProperty ;
+                                                            rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                            rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isSForMSRAP
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isSForMSRAP> rdf:type owl:ObjectProperty ;
+                                                               rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_definesRiskAssessment> ;
+                                                               rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                               rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isSuperElementOf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_isSuperElementOf> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> ;
+                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_preventsFunction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/op_preventsFunction> rdf:type owl:ObjectProperty ;
+                                                                    rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                                    rdfs:range <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasAPRating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasAPRating> rdf:type owl:DatatypeProperty ;
+                                                               rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                               rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority> ;
+                                                               rdfs:range [ rdf:type rdfs:Datatype ;
+                                                                            owl:oneOf [ rdf:type rdf:List ;
+                                                                                        rdf:first "H" ;
+                                                                                        rdf:rest [ rdf:type rdf:List ;
+                                                                                                   rdf:first "L" ;
+                                                                                                   rdf:rest [ rdf:type rdf:List ;
+                                                                                                              rdf:first "M" ;
+                                                                                                              rdf:rest rdf:nil
+                                                                                                            ]
+                                                                                                 ]
+                                                                                      ]
+                                                                          ] .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasAPRating_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasAPRating_inf> rdf:type owl:DatatypeProperty ;
+                                                                   rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                   rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority> ;
+                                                                   rdfs:range [ rdf:type rdfs:Datatype ;
+                                                                                owl:oneOf [ rdf:type rdf:List ;
+                                                                                            rdf:first "H" ;
+                                                                                            rdf:rest [ rdf:type rdf:List ;
+                                                                                                       rdf:first "L" ;
+                                                                                                       rdf:rest [ rdf:type rdf:List ;
+                                                                                                                  rdf:first "M" ;
+                                                                                                                  rdf:rest rdf:nil
+                                                                                                                ]
+                                                                                                     ]
+                                                                                          ]
+                                                                              ] .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasActionDescription
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasActionDescription> rdf:type owl:DatatypeProperty ;
+                                                                        rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> ;
+                                                                        rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasCurrentKnowedgeState
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasCurrentKnowedgeState> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> ;
+                                                                           rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasDRating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasDRating> rdf:type owl:DatatypeProperty ;
+                                                              rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                              rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Detection> ;
+                                                              rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasDRating_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasDRating_inf> rdf:type owl:DatatypeProperty ;
+                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                  rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Detection> ;
+                                                                  rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasFRating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasFRating> rdf:type owl:DatatypeProperty ;
+                                                              rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                              rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Frequency> ;
+                                                              rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasFRating_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasFRating_inf> rdf:type owl:DatatypeProperty ;
+                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                  rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Frequency> ;
+                                                                  rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasFailureModeDescription
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasFailureModeDescription> rdf:type owl:DatatypeProperty ;
+                                                                             rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> ;
+                                                                             rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMRating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMRating> rdf:type owl:DatatypeProperty ;
+                                                              rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                              rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Monitoring> ;
+                                                              rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMRating_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMRating_inf> rdf:type owl:DatatypeProperty ;
+                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                  rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Monitoring> ;
+                                                                  rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMSRAPRating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMSRAPRating> rdf:type owl:DatatypeProperty ;
+                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                  rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority> ;
+                                                                  rdfs:range [ rdf:type rdfs:Datatype ;
+                                                                               owl:oneOf [ rdf:type rdf:List ;
+                                                                                           rdf:first "H" ;
+                                                                                           rdf:rest [ rdf:type rdf:List ;
+                                                                                                      rdf:first "L" ;
+                                                                                                      rdf:rest [ rdf:type rdf:List ;
+                                                                                                                 rdf:first "M" ;
+                                                                                                                 rdf:rest rdf:nil
+                                                                                                               ]
+                                                                                                    ]
+                                                                                         ]
+                                                                             ] .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMSRAPRating_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasMSRAPRating_inf> rdf:type owl:DatatypeProperty ;
+                                                                      rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                      rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority> ;
+                                                                      rdfs:range [ rdf:type rdfs:Datatype ;
+                                                                                   owl:oneOf [ rdf:type rdf:List ;
+                                                                                               rdf:first "H" ;
+                                                                                               rdf:rest [ rdf:type rdf:List ;
+                                                                                                          rdf:first "L" ;
+                                                                                                          rdf:rest [ rdf:type rdf:List ;
+                                                                                                                     rdf:first "M" ;
+                                                                                                                     rdf:rest rdf:nil
+                                                                                                                   ]
+                                                                                                        ]
+                                                                                             ]
+                                                                                 ] .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasORating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasORating> rdf:type owl:DatatypeProperty ;
+                                                              rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                              rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Occurence> ;
+                                                              rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasORating_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasORating_inf> rdf:type owl:DatatypeProperty ;
+                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                  rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Occurence> ;
+                                                                  rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRationaleDescription
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRationaleDescription> rdf:type owl:DatatypeProperty ;
+                                                                           rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RationaleForFrequency> ;
+                                                                           rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRiskDescription
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRiskDescription> rdf:type owl:DatatypeProperty ;
+                                                                      rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> ;
+                                                                      rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRiskID
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRiskID> rdf:type owl:DatatypeProperty ;
+                                                             rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> ;
+                                                             rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForCustomerPlant
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForCustomerPlant> rdf:type owl:DatatypeProperty ;
+                                                                              rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                              rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                                              rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForCustomerPlant_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForCustomerPlant_inf> rdf:type owl:DatatypeProperty ;
+                                                                                  rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                                  rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                                                  rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForFinalUser
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForFinalUser> rdf:type owl:DatatypeProperty ;
+                                                                          rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                          rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                                          rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForFinalUser_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForFinalUser_inf> rdf:type owl:DatatypeProperty ;
+                                                                              rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                              rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                                              rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForOwnPlant
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForOwnPlant> rdf:type owl:DatatypeProperty ;
+                                                                         rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                         rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                                         rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForOwnPlant_inf
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasSRatingForOwnPlant_inf> rdf:type owl:DatatypeProperty ;
+                                                                             rdfs:subPropertyOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/dp_hasRating> ;
+                                                                             rdfs:domain <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> ;
+                                                                             rdfs:range xsd:integer .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ActionPriority> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DFMEA
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DFMEA> rdf:type owl:Class ;
+                                                            rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FMEA> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DFMEA-MSR
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DFMEA-MSR> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DFMEA> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DesignFunction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DesignFunction> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Detection
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Detection> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DetectionAction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_DetectionAction> rdf:type owl:Class ;
+                                                                      rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FMEA
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FMEA> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FailureMode> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Frequency
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Frequency> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MSRActionPriority> rdf:type owl:Class ;
+                                                                        rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Monitoring
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Monitoring> rdf:type owl:Class ;
+                                                                 rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MonitoringAction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_MonitoringAction> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Occurence
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Occurence> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PFMEA
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PFMEA> rdf:type owl:Class ;
+                                                            rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_FMEA> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PFMEA-MSR
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PFMEA-MSR> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PFMEA> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PreventiveAction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_PreventiveAction> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessElement
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessElement> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessFunction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_ProcessFunction> rdf:type owl:Class ;
+                                                                      rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Function> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RationaleForFrequency
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RationaleForFrequency> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Risk> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Severity> rdf:type owl:Class ;
+                                                               rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_RiskAssessment> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_StructureElement
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_StructureElement> rdf:type owl:Class ;
+                                                                       rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Element> .
+
+
+###  http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_SystemReaction
+<http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_SystemReaction> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf <http://www.semanticweb.org/FMEA_VDA_AIAG_2021/class_Action> .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#AFehlerFktTurbolader01
+:AFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#AFehlerFktTurbolader01NachFMEA
+:AFehlerFktTurbolader01NachFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#AP1NMSR
+:AP1NMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#AP1VMSR
+:AP1VMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#APFehlerFktTurbolader01NachFMEA
+:APFehlerFktTurbolader01NachFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#APFehlerFktTurbolader01VorFMEA
+:APFehlerFktTurbolader01VorFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#AufgetretenerBeispielFehler
+:AufgetretenerBeispielFehler rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#B1NMSR
+:B1NMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#B1VMSR
+:B1VMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#BFehlerFktTurbolader01
+:BFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#BFehlerFktTurbolader01NachFMEA
+:BFehlerFktTurbolader01NachFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#BeispielGmbH
+:BeispielGmbH rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#Beispielkunde_AG
+:Beispielkunde_AG rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#Beispielzulieferer
+:Beispielzulieferer rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#DFMEA2
+:DFMEA2 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#DFMEATurbolader-BGr
+:DFMEATurbolader-BGr rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#EFehlerFktTurbolader01
+:EFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#EFehlerFktTurbolader01NachFMEA
+:EFehlerFktTurbolader01NachFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#EMFehlerFktTurbolader01
+:EMFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FMEAEMFehlerFktTurbolader01
+:FMEAEMFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FMEAEMFehlerartKombination
+:FMEAEMFehlerartKombination rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FMEAVMFehlerartKombination
+:FMEAVMFehlerartKombination rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FMEAVMFktTurbolader01
+:FMEAVMFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FehlerFktTurbolader-BGr
+:FehlerFktTurbolader-BGr rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FehlerFktTurbolader01
+:FehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FehlerFktVTG-Verstellungseinheit
+:FehlerFktVTG-Verstellungseinheit rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FehlerNichteinhaltungAbgasnorm
+:FehlerNichteinhaltungAbgasnorm rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FktAFO1
+:FktAFO1 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FktEinhaltungAbgasnorm
+:FktEinhaltungAbgasnorm rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FktPSR2
+:FktPSR2 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FktTurbolader01
+:FktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FktTurboladerBGr
+:FktTurboladerBGr rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#FktVTG-Verstellungsinheit
+:FktVTG-Verstellungsinheit rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#GrundFuerHaeufigkeit1
+:GrundFuerHaeufigkeit1 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#H1NMSR
+:H1NMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#H1VMSR
+:H1VMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#HeinzKonstrukteur
+:HeinzKonstrukteur rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#KombinationEMFehlerFktTurbolader01
+:KombinationEMFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#KombinationVMFehlerFktTurbolader01
+:KombinationVMFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#KomboEMVFMEA
+:KomboEMVFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#M1NMSR
+:M1NMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#M1VMSR
+:M1VMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MSRMonitoring1
+:MSRMonitoring1 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MSRMonitoring2
+:MSRMonitoring2 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MSRSR1
+:MSRSR1 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MSRVerm
+:MSRVerm rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MartaMethodikerin
+:MartaMethodikerin rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MaschineMontagewerkzeugeDrehmomentschlüssel
+:MaschineMontagewerkzeugeDrehmomentschlüssel rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#MonitoringM1
+:MonitoringM1 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#Motor
+:Motor rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#PFMEAAFO1
+:PFMEAAFO1 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#PeterProject
+:PeterProject rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#PetraProjektleiterin
+:PetraProjektleiterin rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#RisikobewertungFehlerFktTurbolader01NachFMEA
+:RisikobewertungFehlerFktTurbolader01NachFMEA rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#Sysreakt1VMSR
+:Sysreakt1VMSR rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#Turbolader-Baugruppe
+:Turbolader-Baugruppe rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#Turbolader01
+:Turbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#VMFehlerFktTurbolader01
+:VMFehlerFktTurbolader01 rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#VTG-Verstellungseinheit
+:VTG-Verstellungseinheit rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#VladimirVersuchsingenieur
+:VladimirVersuchsingenieur rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#AFO1:MontageTurbolader-BGrAnAGK
+:AFO1:MontageTurbolader-BGrAnAGK rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/alexanderverkhov/ontologies/2023/11/FMEA#PSR2:Montage
+:PSR2:Montage rdf:type owl:NamedIndividual .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+owl:topDataProperty rdfs:comment "Alle Date Properties, die sich hier befinden, können im weiteren Ausblick in Klassen umgewandelt werden und somit für weitere Zwecke benutzt werden. Aufgrund des Umfangs dieser Arbeit muss hier aber leider mit Data Properties gearbeitet werden." .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
